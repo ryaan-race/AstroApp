@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { panchang } from "@/lib/astro/chart";
 import { lucky } from "@/lib/astro/lucky";
+import { moonPhase } from "@/lib/astro/moon";
 import { Link } from "@/i18n/routing";
 import type { Reading } from "@/lib/astro/reading";
 import { setCity, type Active } from "@/lib/profile";
@@ -21,6 +22,11 @@ export function Today({ profile, reading, now }: { profile: Active; reading: Rea
   const moon = reading.transits.find((p) => p.planet === "moon")!;
   const natalMoon = reading.chart.placements.find((p) => p.planet === "moon")!;
   const luck = lucky(natalMoon.sign, new Date(date).getUTCDay());
+  const mp = moonPhase(now);
+  const litPct = Math.round(mp.illumination * 100);
+  const moonBg = mp.phase <= 4
+    ? `linear-gradient(90deg, var(--deep) ${100 - litPct}%, #eef3f6 ${100 - litPct}%)`
+    : `linear-gradient(90deg, #eef3f6 ${litPct}%, var(--deep) ${litPct}%)`;
   const range = ([from, to]: [number, number]) => `${format.time(from, zone)} – ${format.time(to, zone)}`;
 
   return (
@@ -49,6 +55,10 @@ export function Today({ profile, reading, now }: { profile: Active; reading: Rea
       </div>
       <div className="section">
         {moving && <PlaceField label={t("change")} value={null} onChange={(place) => { if (place) { setCity(place); setMoving(false); } }} />}
+        <div className="moon">
+          <span className="moondisc" style={{ background: moonBg }} aria-hidden="true" />
+          <div><b>{t(`moonPhase.${mp.phase}`)}</b><span className="muted">{t("moonIn", { sign: t(`sign.${mp.sign}`) })}</span></div>
+        </div>
         <h2>{t("forYou")}</h2>
         <p className="lead">{t(`guidance.${moon.house}`)}</p>
         <button className="btn" aria-expanded={why} onClick={() => setWhy(!why)}>{t("why")}</button>

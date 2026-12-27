@@ -195,3 +195,9 @@ button { cursor: pointer; }
 .persona h2 { font-size: 20px; font-weight: 700; line-height: 1.1; }
 .persona p { color: var(--muted); font-size: 14px; }
 .avatar { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, #ffd34d, var(--marigold)); color: var(--on-marigold); font-size: 20px; font-weight: 800; }
+
+/* Moon phase */
+.moon { display: flex; align-items: center; gap: 12px; width: 100%; }
+.moondisc { width: 36px; height: 36px; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--line); }
+.moon b { display: block; font-size: 17px; font-weight: 700; }
+.moon .muted { font-size: 14px; }

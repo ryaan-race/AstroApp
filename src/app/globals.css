@@ -67,7 +67,7 @@ button { cursor: pointer; }
 .panel { display: none; min-height: 0; overflow-y: auto; }
 .shell[data-tab="today"] .p-today, .shell[data-tab="kundli"] .p-kundli { display: block; }
 .shell[data-tab="ask"] .p-ask { display: flex; }
-.shell[data-tab="match"] .p-match { display: block; }
+.shell[data-tab="match"] .p-match, .shell[data-tab="tarot"] .p-tarot { display: block; }
 .people { grid-area: people; display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--line); scrollbar-width: thin; }
 .people .chip { flex: 0 0 auto; white-space: nowrap; }
 .people .chip[aria-pressed="true"] { background: var(--strong); color: var(--on-strong); }
@@ -92,8 +92,8 @@ button { cursor: pointer; }
   .bar .langlist { display: flex; flex-direction: column; gap: 6px; }
   .bar .langlist a { min-height: 44px; display: flex; align-items: center; padding: 4px 12px; border-radius: 10px; color: #fff; font-size: 18px; font-weight: 600; text-decoration: none; }
   .bar .langlist a[aria-current] { background: var(--marigold); color: var(--on-marigold); }
-  .panels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .shell[data-tab] .p-today, .shell[data-tab] .p-kundli, .shell[data-tab] .p-match { display: block; }
+  .panels { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .shell[data-tab] .p-today, .shell[data-tab] .p-kundli, .shell[data-tab] .p-match, .shell[data-tab] .p-tarot { display: block; }
   .shell[data-tab] .p-ask { display: flex; }
 }
 
@@ -205,3 +205,16 @@ button { cursor: pointer; }
 /* Period tabs (today / tomorrow / week / month) */
 .periods { display: flex; flex-wrap: wrap; gap: 8px; }
 .periods .chip[aria-selected="true"] { background: var(--strong); color: var(--on-strong); }
+
+/* Tarot */
+.tarot .muted { font-size: 15px; line-height: 1.5; }
+.spread { display: flex; flex-direction: column; gap: 12px; }
+.tcard { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 16px; text-align: center; }
+.tcard .tlabel { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.tface { margin: 8px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.troman { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; padding: 2px 12px; border-radius: 999px; background: var(--marigold); color: var(--on-marigold); font-size: 19px; font-weight: 800; line-height: 1.4; }
+.tface b { font-size: 20px; font-weight: 700; }
+.tface .tkw { font-size: 14px; font-weight: 600; color: var(--strong); }
+.tcard .tmean { margin: 0; font-size: 15px; line-height: 1.5; }
+.trow { display: flex; gap: 10px; flex-wrap: wrap; }
+.trow .btn { flex: 1; min-width: 120px; }

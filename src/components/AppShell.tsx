@@ -9,6 +9,7 @@ import { setActive, useProfile, useStore } from "@/lib/profile";
 import { Ask } from "./Ask";
 import { Kundli } from "./Kundli";
 import { Match } from "./Match";
+import { Tarot } from "./Tarot";
 import { Today } from "./Today";
 import { useFormat } from "./useFormat";
 
@@ -17,6 +18,7 @@ const TABS = {
   kundli: <path d="M3 3h18v18H3zM12 3l9 9-9 9-9-9z" />,
   match: <path d="M12 20s-7-4.5-7-9.5A3.5 3.5 0 0 1 12 7a3.5 3.5 0 0 1 7 3.5c0 5-7 9.5-7 9.5z" />,
   ask: <path d="M4 5h16v11H10l-5 4v-4H4z" />,
+  tarot: <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="m12 7 1.1 2.4 2.6.3-1.9 1.8.5 2.6L12 13.6 9.6 15l.5-2.6-1.9-1.8 2.6-.3z" /></>,
 };
 type Tab = keyof typeof TABS;
 
@@ -65,6 +67,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <section className="panel p-kundli" aria-label={t("kundli")} key={`kundli-${profile.id}`}><Kundli profile={profile} reading={reading} now={now} /></section>
         <section className="panel p-match" aria-label={t("match")}><Match store={store} now={now} /></section>
         <section className="panel p-ask" aria-label={t("ask")} key={`ask-${profile.id}`}><Ask profile={profile} reading={reading} /></section>
+        <section className="panel p-tarot" aria-label={t("tarot")}><Tarot profile={profile} now={now} /></section>
         {children}
       </main>
       <nav className="tabs" aria-label={t("navTitle")}>

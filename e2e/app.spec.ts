@@ -154,7 +154,7 @@ for (const colorScheme of ["light", "dark"] as const) {
   test(`${colorScheme} theme passes the accessibility scan`, async ({ page }, info) => {
     await page.emulateMedia({ colorScheme });
     await signedIn(page);
-    for (const path of ["/", "/birth", "/today", "/kundli", "/match", "/ask"]) {
+    for (const path of ["/", "/birth", "/today", "/kundli", "/match", "/ask", "/tarot"]) {
       await page.goto(`/en${path}`);
       await expect(page.locator("h1, h2").locator("visible=true").first()).toBeVisible();
       const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();

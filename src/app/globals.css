@@ -133,6 +133,7 @@ button { cursor: pointer; }
 .kundli .on polygon { fill: var(--marigold); }
 .kundli text { text-anchor: middle; fill: #10302b; font-weight: 600; }
 .kundli .num { font-size: 10px; font-weight: 400; }
+.kundli .bhava { font-size: 8px; font-weight: 600; fill: #6f857e; letter-spacing: .02em; }
 .houses { width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .houses button { min-height: 44px; border: 0; border-radius: 10px; background: var(--soft); font-weight: 600; }
 .houses [aria-pressed="true"] { background: var(--marigold); color: var(--on-marigold); }

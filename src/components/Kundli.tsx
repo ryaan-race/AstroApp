@@ -15,6 +15,11 @@ const NORTH: [string, number, number, number, number][] = [
   ["150,300 75,225 150,150 225,225", 150, 230, 150, 168], ["150,300 225,225 300,300", 225, 284, 225, 244], ["300,300 225,225 300,150", 273, 229, 240, 229],
   ["300,150 225,225 150,150 225,75", 225, 155, 162, 153], ["300,150 225,75 300,0", 273, 79, 240, 79], ["300,0 225,75 150,0", 225, 30, 225, 64],
 ];
+/** North chart: [x, y, rotation] for each house's life-area label, just outside its cell. */
+const NORTH_BHAVA: [number, number, number][] = [
+  [150, -7, 0], [62, -7, 0], [-14, 75, -90], [-14, 150, -90], [-14, 225, -90], [62, 313, 0],
+  [150, 313, 0], [238, 313, 0], [314, 225, 90], [314, 150, 90], [314, 75, 90], [238, -7, 0],
+];
 /** Column and row of each sign, Aries first. */
 const SOUTH = [[1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [3, 3], [2, 3], [1, 3], [0, 3], [0, 2], [0, 1], [0, 0]];
 
@@ -45,7 +50,7 @@ export function Kundli({ profile, reading, now }: { profile: Active; reading: Re
       <div className="toggle">
         {(["north", "south"] as const).map((s) => <button key={s} className="btn" aria-pressed={style === s} onClick={() => setStyle(s)}>{t(s)}</button>)}
       </div>
-      <svg className="kundli" viewBox="0 0 300 300" role="img" aria-label={t(divisional ? "navamsa" : "birthChart")}>
+      <svg className="kundli" viewBox={style === "north" ? "-38 -20 376 340" : "0 0 300 300"} role="img" aria-label={t(divisional ? "navamsa" : "birthChart")}>
         {Array.from({ length: 12 }, (_, i) => {
           const h = i + 1;
           const [col, row] = SOUTH[signIn(h)].map((n) => n * 75);
@@ -55,6 +60,9 @@ export function Kundli({ profile, reading, now }: { profile: Active; reading: Re
             <g key={h} className={house === h ? "on" : undefined} onClick={() => setHouse(h)}>
               <polygon points={points} />
               <text className="num" x={nx} y={ny}>{style === "north" ? signIn(h) + 1 : h}</text>
+              {style === "north"
+                ? (() => { const [bx, by, rot] = NORTH_BHAVA[i]; return <text className="bhava" x={bx} y={by} transform={rot ? `rotate(${rot} ${bx} ${by})` : undefined}>{t(`bhava.${h}`)}</text>; })()
+                : <text className="bhava" x={x} y={ny + 12}>{t(`bhava.${h}`)}</text>}
               <Labels planets={inHouse(h).map((p) => p.planet)} x={x} y={y} wide={style === "north" && [1, 4, 7, 10, 2, 6, 8, 12].includes(h)} />
             </g>
           );

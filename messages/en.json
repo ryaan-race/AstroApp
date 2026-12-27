@@ -307,5 +307,19 @@
     "jupiter": "Saffron",
     "venus": "Pink",
     "saturn": "Blue"
+  },
+  "bhava": {
+    "1": "Self",
+    "2": "Wealth",
+    "3": "Courage",
+    "4": "Home",
+    "5": "Children",
+    "6": "Enemies",
+    "7": "Marriage",
+    "8": "Longevity",
+    "9": "Fortune",
+    "10": "Career",
+    "11": "Gains",
+    "12": "Travel"
   }
 }

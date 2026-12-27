@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Link } from "@/i18n/routing";
 import { houseFrom, mahadashas, type Planet } from "@/lib/astro/chart";
 import type { Reading } from "@/lib/astro/reading";
-import type { Profile } from "@/lib/profile";
+import type { Active } from "@/lib/profile";
 import { useFormat } from "./useFormat";
 
 /** Per house: polygon, planet label centre, number position, on a 300 by 300 grid. */
@@ -18,7 +18,7 @@ const NORTH: [string, number, number, number, number][] = [
 /** Column and row of each sign, Aries first. */
 const SOUTH = [[1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [3, 3], [2, 3], [1, 3], [0, 3], [0, 2], [0, 1], [0, 0]];
 
-export function Kundli({ profile, reading, now }: { profile: Profile; reading: Reading; now: number }) {
+export function Kundli({ profile, reading, now }: { profile: Active; reading: Reading; now: number }) {
   const t = useTranslations(), locale = useLocale(), format = useFormat();
   const [style, setStyle] = useState<"north" | "south">(locale === "ta" ? "south" : "north");
   const [divisional, setDivisional] = useState(false);

@@ -4,12 +4,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { factsOf, type Reading } from "@/lib/astro/reading";
 import type { Answer } from "@/lib/astrologer";
-import type { Profile } from "@/lib/profile";
+import type { Active } from "@/lib/profile";
 import { useFormat } from "./useFormat";
 
 interface Exchange { question: string; answer?: Answer; error?: "off" | "limit" | "failed" }
 
-export function Ask({ profile, reading }: { profile: Profile; reading: Reading }) {
+export function Ask({ profile, reading }: { profile: Active; reading: Reading }) {
   const t = useTranslations(), locale = useLocale(), format = useFormat();
   const facts = useMemo(() => factsOf(reading), [reading]);
   const [chat, setChat] = useState<Exchange[]>([]);

@@ -4,12 +4,12 @@ import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { panchang } from "@/lib/astro/chart";
 import type { Reading } from "@/lib/astro/reading";
-import { saveProfile, type Profile } from "@/lib/profile";
+import { setCity, type Active } from "@/lib/profile";
 import { zonedDate, zonedInstant } from "@/lib/time";
 import { PlaceField } from "./PlaceField";
 import { useFormat } from "./useFormat";
 
-export function Today({ profile, reading, now }: { profile: Profile; reading: Reading; now: number }) {
+export function Today({ profile, reading, now }: { profile: Active; reading: Reading; now: number }) {
   const t = useTranslations(), format = useFormat();
   const [why, setWhy] = useState(false);
   const [moving, setMoving] = useState(false);
@@ -44,7 +44,7 @@ export function Today({ profile, reading, now }: { profile: Profile; reading: Re
         <button className="btn plain" aria-expanded={moving} onClick={() => setMoving(!moving)}>{t("times", { city: city.name })}</button>
       </div>
       <div className="section">
-        {moving && <PlaceField label={t("change")} value={null} onChange={(place) => { if (place) { saveProfile({ ...profile, city: place }); setMoving(false); } }} />}
+        {moving && <PlaceField label={t("change")} value={null} onChange={(place) => { if (place) { setCity(place); setMoving(false); } }} />}
         <h2>{t("forYou")}</h2>
         <p className="lead">{t(`guidance.${moon.house}`)}</p>
         <button className="btn" aria-expanded={why} onClick={() => setWhy(!why)}>{t("why")}</button>

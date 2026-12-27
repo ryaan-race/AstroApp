@@ -46,7 +46,7 @@ for (const locale of LOCALES) {
     page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
     page.on("pageerror", (e) => errors.push(e.message));
     await signedIn(page);
-    for (const path of ["", "/birth", "/today", "/kundli", "/ask"]) {
+    for (const path of ["", "/birth", "/today", "/kundli", "/match", "/ask"]) {
       await page.goto(`/${locale}${path}`);
       await expect(page.locator("h1, h2").locator("visible=true").first()).toBeVisible();
       await expect(page.locator("html")).toHaveAttribute("lang", locale);
@@ -103,11 +103,58 @@ test("without an API key the chat says so", async ({ page }) => {
   await expect(page.getByText("The astrologer isn’t switched on yet.")).toBeVisible();
 });
 
+
+const two = {
+  v: 2,
+  people: [
+    { id: "a1", name: "Asha", date: "1996-08-14", time: "06:42", place: pune },
+    { id: "b2", name: "Vikram", date: "1994-03-10", time: "14:20", place: pune },
+  ],
+  activeId: "a1",
+  city: pune,
+};
+
+test("switch between saved people and add another", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-28T10:46:00+05:30"));
+  await page.addInitScript((p) => localStorage.setItem("astroapp.profile", JSON.stringify(p)), two);
+  await page.goto("/en/today");
+  await expect(page.locator(".people").getByRole("button", { name: "Asha" })).toHaveAttribute("aria-pressed", "true");
+
+  // Switching the active person is live, and every panel follows (checked on the always-mounted kundli).
+  await page.locator(".people").getByRole("button", { name: "Vikram" }).click();
+  await expect(page.locator(".people").getByRole("button", { name: "Vikram" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".people").getByRole("button", { name: "Asha" })).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".p-kundli .name")).toHaveText("Vikram");
+
+  // Add a third person from the people strip (in-app navigation keeps the saved people).
+  await page.locator(".people").getByRole("link", { name: /Add person/ }).click();
+  await expect(page.getByRole("heading", { name: "Add a person" })).toBeVisible();
+  await page.getByLabel("Name").fill("Meera");
+  await page.getByLabel("Date of birth").fill("2001-02-02");
+  await page.getByLabel("Time of birth").fill("09:15");
+  await page.getByRole("combobox").fill("poona");
+  await page.getByRole("option", { name: "Pune, Maharashtra" }).click();
+  await page.getByRole("button", { name: "Make my kundli" }).click();
+  await expect(page.getByRole("heading", { name: "For you today" })).toBeVisible();
+  await expect(page.locator(".people").getByRole("button", { name: "Meera" })).toBeVisible();
+});
+
+test("a match scores two saved people", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-28T10:46:00+05:30"));
+  await page.addInitScript((p) => localStorage.setItem("astroapp.profile", JSON.stringify(p)), two);
+  await page.goto("/en/match");
+  await expect(page.getByText("/ 36")).toBeVisible();
+  await expect(page.locator(".kootas li")).toHaveCount(8);
+  await expect(page.getByText("Nadi", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Manglik (Mangal Dosha)" })).toBeVisible();
+  await fits(page);
+});
+
 for (const colorScheme of ["light", "dark"] as const) {
   test(`${colorScheme} theme passes the accessibility scan`, async ({ page }, info) => {
     await page.emulateMedia({ colorScheme });
     await signedIn(page);
-    for (const path of ["/", "/birth", "/today", "/kundli", "/ask"]) {
+    for (const path of ["/", "/birth", "/today", "/kundli", "/match", "/ask"]) {
       await page.goto(`/en${path}`);
       await expect(page.locator("h1, h2").locator("visible=true").first()).toBeVisible();
       const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();

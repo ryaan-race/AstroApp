@@ -218,5 +218,81 @@
     "10": "October",
     "11": "November",
     "12": "December"
+  },
+  "people": "People",
+  "addPerson": "Add person",
+  "unnamed": "Unnamed",
+  "editH": "Edit birth details",
+  "addH": "Add a person",
+  "match": "Match",
+  "matchEmpty": "Add a second person to check compatibility.",
+  "personA": "Person 1",
+  "personB": "Person 2",
+  "taraR": "Birth-star distance",
+  "yoniEnemy": "clashing natures",
+  "bhakootOk": "harmonious signs",
+  "bhakootDosha": "Bhakoot dosha",
+  "nadiDosha": "Nadi dosha",
+  "manglik": "Manglik (Mangal Dosha)",
+  "manglikBalanced": "{a} and {b} are balanced on Mangal Dosha.",
+  "manglikOne": "{a} and {b} differ on Mangal Dosha, which some traditions weigh before marriage.",
+  "manglikYes": "{name} is Manglik.",
+  "manglikNo": "{name} is not Manglik.",
+  "manglikMoon": "Checked from the Moon, as a birth time is missing.",
+  "matchNote": "Traditional Ashtakoota matching, for reflection. Intermediate Yoni and Vashya values follow one tradition; an astrologer should confirm.",
+  "band": {
+    "0": "Not recommended",
+    "1": "Average",
+    "2": "Good",
+    "3": "Excellent"
+  },
+  "koota": {
+    "varna": "Varna",
+    "vashya": "Vashya",
+    "tara": "Tara",
+    "yoni": "Yoni",
+    "maitri": "Graha Maitri",
+    "gana": "Gana",
+    "bhakoot": "Bhakoot",
+    "nadi": "Nadi"
+  },
+  "varnaN": {
+    "1": "Shudra",
+    "2": "Vaishya",
+    "3": "Kshatriya",
+    "4": "Brahmin"
+  },
+  "vashyaC": {
+    "0": "Quadruped",
+    "1": "Human",
+    "2": "Water",
+    "3": "Wild",
+    "4": "Insect"
+  },
+  "ganaN": {
+    "0": "Divine",
+    "1": "Human",
+    "2": "Demon"
+  },
+  "nadiN": {
+    "0": "Vata",
+    "1": "Pitta",
+    "2": "Kapha"
+  },
+  "yoniA": {
+    "0": "Horse",
+    "1": "Elephant",
+    "2": "Sheep",
+    "3": "Serpent",
+    "4": "Dog",
+    "5": "Cat",
+    "6": "Rat",
+    "7": "Cow",
+    "8": "Buffalo",
+    "9": "Tiger",
+    "10": "Deer",
+    "11": "Monkey",
+    "12": "Mongoose",
+    "13": "Lion"
   }
 }

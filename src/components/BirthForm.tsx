@@ -2,27 +2,28 @@
 
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
-import { useRouter } from "@/i18n/routing";
+import { Link, useRouter } from "@/i18n/routing";
 import { birthSchema, type Place } from "@/lib/birth";
-import { saveProfile, useProfile, type Profile } from "@/lib/profile";
+import { removePerson, savePerson, useProfile, useStore, type Active } from "@/lib/profile";
 import { zonedDate } from "@/lib/time";
 import { PlaceField } from "./PlaceField";
 
-export function BirthPage() {
-  const profile = useProfile(), t = useTranslations();
-  if (profile === undefined) return <main className="waiting muted">{t("loading")}</main>;
-  return <BirthForm key={profile ? "edit" : "new"} profile={profile} />;
+export function BirthPage({ adding = false }: { adding?: boolean }) {
+  const store = useStore(), active = useProfile(), t = useTranslations();
+  if (store === undefined) return <main className="waiting muted">{t("loading")}</main>;
+  const person = adding ? null : active ?? null;
+  return <BirthForm key={adding ? "add" : person?.id ?? "new"} person={person} count={store?.people.length ?? 0} />;
 }
 
 type Errors = Partial<Record<"date" | "time" | "place", string>>;
 
-function BirthForm({ profile }: { profile: Profile | null }) {
+function BirthForm({ person, count }: { person: Active | null; count: number }) {
   const t = useTranslations(), router = useRouter();
-  const [name, setName] = useState(profile?.name ?? "");
-  const [date, setDate] = useState(profile?.date ?? "");
-  const [time, setTime] = useState(profile?.time ?? "");
-  const [unknown, setUnknown] = useState(profile ? profile.time === null : false);
-  const [place, setPlace] = useState<Place | null>(profile?.place ?? null);
+  const [name, setName] = useState(person?.name ?? "");
+  const [date, setDate] = useState(person?.date ?? "");
+  const [time, setTime] = useState(person?.time ?? "");
+  const [unknown, setUnknown] = useState(person ? person.time === null : false);
+  const [place, setPlace] = useState<Place | null>(person?.place ?? null);
   const [errors, setErrors] = useState<Errors>({});
   const [confirming, setConfirming] = useState(false);
 
@@ -35,14 +36,23 @@ function BirthForm({ profile }: { profile: Profile | null }) {
     if (!place) found.place = t("placeRequired");
     setErrors(found);
     if (Object.keys(found).length || !place) return;
-    saveProfile({ name: name.trim(), date, time: unknown ? null : time.slice(0, 5), place, city: profile?.city ?? place });
+    savePerson({ id: person?.id, name: name.trim(), date, time: unknown ? null : time.slice(0, 5), place });
     router.push("/today");
+  }
+
+  function remove() {
+    if (!person) return;
+    removePerson(person.id);
+    router.push(count > 1 ? "/today" : "/");
   }
 
   return (
     <main>
       <form className="form" onSubmit={submit} noValidate>
-        <div><h1>{t("birthH")}</h1><p className="muted">{t("birthSub")}</p></div>
+        <div>
+          <h1>{t(person ? "editH" : count ? "addH" : "birthH")}</h1>
+          <p className="muted">{t("birthSub")}</p>
+        </div>
         <div className="field">
           <label htmlFor="name">{t("name")}</label>
           <input id="name" className="input" value={name} maxLength={60} autoComplete="given-name" onChange={(e) => setName(e.target.value)} />
@@ -63,14 +73,15 @@ function BirthForm({ profile }: { profile: Profile | null }) {
         </div>
         <PlaceField label={t("place")} value={place} onChange={setPlace} error={place ? undefined : errors.place} />
         <div className="actions">
-          <button className="btn primary">{t(profile ? "save" : "make")}</button>
+          <button className="btn primary">{t(person ? "save" : "make")}</button>
+          {count > 0 && <Link className="btn plain" href="/today">{t("cancel")}</Link>}
           <p className="small muted">{t("privacy")}</p>
-          {profile && !confirming && <button type="button" className="btn danger" onClick={() => setConfirming(true)}>{t("delete")}</button>}
-          {profile && confirming && (
+          {person && !confirming && <button type="button" className="btn danger" onClick={() => setConfirming(true)}>{t("delete")}</button>}
+          {person && confirming && (
             <div role="alert">
               <p>{t("deleteAsk")}</p>
               <div className="row" style={{ justifyContent: "center", marginTop: 8 }}>
-                <button type="button" className="btn danger" onClick={() => { saveProfile(null); router.push("/"); }}>{t("deleteYes")}</button>
+                <button type="button" className="btn danger" onClick={remove}>{t("deleteYes")}</button>
                 <button type="button" className="btn" onClick={() => setConfirming(false)}>{t("cancel")}</button>
               </div>
             </div>

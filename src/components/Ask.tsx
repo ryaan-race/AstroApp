@@ -37,6 +37,19 @@ export function Ask({ profile, reading }: { profile: Active; reading: Reading })
     setBusy(false);
   }
 
+  // The offline app ships without the astrologer, which needs the online service.
+  if (process.env.NEXT_PUBLIC_APK === "1") {
+    return (
+      <div className="chat">
+        <header className="persona">
+          <span className="avatar" aria-hidden="true">R</span>
+          <div><h2>{t("astrologer")}</h2><p>{t("revaSub")}</p></div>
+        </header>
+        <div className="card"><p>{t("apkChat")}</p></div>
+      </div>
+    );
+  }
+
   const last = chat.at(-1);
   const suggestions = busy || last?.error ? [] : last?.answer ? last.answer.followups : [t("f1"), t("f2"), t("f3")];
   return (

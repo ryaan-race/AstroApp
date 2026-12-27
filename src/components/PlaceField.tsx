@@ -23,6 +23,13 @@ export function PlaceField({ label, value, onChange, error }: { label: string; v
     const abort = new AbortController();
     const timer = setTimeout(async () => {
       try {
+        // The offline app has no server, so it searches the bundled city list in the browser.
+        if (process.env.NEXT_PUBLIC_APK === "1") {
+          const { searchPlaces } = await import("@/lib/places-search");
+          setActive(0);
+          setResults(searchPlaces(query));
+          return;
+        }
         const response = await fetch(`/api/places?q=${encodeURIComponent(query)}`, { signal: abort.signal });
         setActive(0);
         setResults(response.ok ? await response.json() : []);

@@ -218,3 +218,8 @@ button { cursor: pointer; }
 .tcard .tmean { margin: 0; font-size: 15px; line-height: 1.5; }
 .trow { display: flex; gap: 10px; flex-wrap: wrap; }
 .trow .btn { flex: 1; min-width: 120px; }
+
+/* Sign harmony */
+.hoverall { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 14px; }
+.hoverall b { font-size: 34px; font-weight: 800; color: var(--strong); line-height: 1; }
+.hbars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }

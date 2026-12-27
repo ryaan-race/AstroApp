@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { gunaMilan, matchInputOf, type Koota } from "@/lib/astro/match";
+import { HARMONY_DIMS, signHarmony } from "@/lib/astro/harmony";
 import { readBirth } from "@/lib/astro/reading";
 import { Link } from "@/i18n/routing";
 import type { Store } from "@/lib/profile";
@@ -17,14 +18,16 @@ export function Match({ store, now }: { store: Store; now: number }) {
   const hour = Math.floor(now / 3_600_000) * 3_600_000;
   const a = people.find((p) => p.id === aId) ?? people[0];
   const b = people.find((p) => p.id === bId) ?? people.find((p) => p.id !== a.id) ?? people[0];
-  const result = useMemo(() => {
+  const data = useMemo(() => {
     if (people.length < 2) return null;
     const ra = readBirth({ date: a.date, time: a.time, place: a.place }, hour);
     const rb = readBirth({ date: b.date, time: b.time, place: b.place }, hour);
-    return gunaMilan(matchInputOf(ra), matchInputOf(rb));
+    const moon = (r: typeof ra) => r.chart.placements.find((p) => p.planet === "moon")!.sign;
+    return { guna: gunaMilan(matchInputOf(ra), matchInputOf(rb)), harmony: signHarmony(moon(ra), moon(rb)) };
   }, [a.id, b.id, hour, people.length]);
+  const result = data?.guna;
 
-  if (people.length < 2 || !result) {
+  if (people.length < 2 || !data || !result) {
     return (
       <div className="section center">
         <h1>{t("match")}</h1>
@@ -68,6 +71,17 @@ export function Match({ store, now }: { store: Store; now: number }) {
           {t(result.manglik.a ? "manglikYes" : "manglikNo", { name: names.a })} {t(result.manglik.b ? "manglikYes" : "manglikNo", { name: names.b })}
           {result.manglik.fromMoon ? ` ${t("manglikMoon")}` : ""}
         </p>
+        <h2>{t("harmonyTitle")}</h2>
+        <p className="muted">{t("harmonyNote")}</p>
+        <div className="hoverall"><b>{data.harmony.overall}%</b><span className="muted">{t("harmonyOverall")}</span></div>
+        <ul className="hbars">
+          {HARMONY_DIMS.map((d) => (
+            <li key={d}>
+              <div className="krow"><span>{t(`harmony.${d}`)}</span><span className="kscore">{data.harmony.dims[d]}%</span></div>
+              <div className="meter small" aria-hidden="true"><i style={{ width: `${data.harmony.dims[d]}%` }} /></div>
+            </li>
+          ))}
+        </ul>
         <p className="fine">{t("matchNote")}</p>
       </div>
     </>

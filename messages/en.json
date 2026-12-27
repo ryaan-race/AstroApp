@@ -424,5 +424,15 @@
       "20": "A call to rise, reflect and begin again.",
       "21": "A cycle fulfilled — wholeness and arrival."
     }
+  },
+  "harmonyTitle": "Sign harmony",
+  "harmonyNote": "A lighter look, by the two Moon signs — the rigorous score above is the Guna Milan.",
+  "harmonyOverall": "overall",
+  "harmony": {
+    "love": "Love",
+    "friendship": "Friendship",
+    "communication": "Communication",
+    "values": "Values",
+    "trust": "Trust"
   }
 }

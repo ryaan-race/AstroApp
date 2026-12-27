@@ -42,7 +42,10 @@ export function Ask({ profile, reading }: { profile: Active; reading: Reading })
   return (
     <>
       <div className="chat">
-        <h2>{t("askH")}</h2>
+        <header className="persona">
+          <span className="avatar" aria-hidden="true">R</span>
+          <div><h2>{t("astrologer")}</h2><p>{t("revaSub")}</p></div>
+        </header>
         {!chat.length && <p>{t("askEmpty")}</p>}
         <div role="log" aria-busy={busy} style={{ display: "contents" }}>
           {chat.map((x, i) => (

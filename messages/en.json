@@ -25,7 +25,7 @@
   "empty": "No planets here",
   "ph": "Type your question",
   "lang": "Language",
-  "askH": "Ask your astrologer",
+  "askH": "Ask Reva",
   "disclaimer": "For reflection. Not medical, legal or financial advice.",
   "based": "Based on your chart",
   "now": "Now",
@@ -57,7 +57,7 @@
   "from": "From {start} to {end}",
   "thinking": "Reading your chart",
   "you": "You",
-  "astrologer": "Astrologer",
+  "astrologer": "Reva",
   "askEmpty": "Ask anything about work, family, marriage, study or timing. Each answer shows the parts of your chart it used.",
   "askOff": "The astrologer isn’t switched on yet. Your chart and daily guidance still work.",
   "askError": "The answer didn’t come through. Please try again.",
@@ -294,5 +294,18 @@
     "11": "Monkey",
     "12": "Mongoose",
     "13": "Lion"
+  },
+  "luckyNo": "Lucky number",
+  "luckyColor": "Lucky colour",
+  "askReva": "Ask Reva for insights",
+  "revaSub": "Your Vedic astrologer",
+  "color": {
+    "sun": "Orange",
+    "moon": "White",
+    "mars": "Red",
+    "mercury": "Green",
+    "jupiter": "Saffron",
+    "venus": "Pink",
+    "saturn": "Blue"
   }
 }

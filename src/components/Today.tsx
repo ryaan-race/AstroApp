@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { panchang } from "@/lib/astro/chart";
+import { lucky } from "@/lib/astro/lucky";
+import { Link } from "@/i18n/routing";
 import type { Reading } from "@/lib/astro/reading";
 import { setCity, type Active } from "@/lib/profile";
 import { zonedDate, zonedInstant } from "@/lib/time";
@@ -17,6 +19,8 @@ export function Today({ profile, reading, now }: { profile: Active; reading: Rea
   const date = zonedDate(now, zone);
   const almanac = useMemo(() => panchang(zonedInstant(date, "00:00", zone), new Date(date).getUTCDay(), city), [date, zone, city]);
   const moon = reading.transits.find((p) => p.planet === "moon")!;
+  const natalMoon = reading.chart.placements.find((p) => p.planet === "moon")!;
+  const luck = lucky(natalMoon.sign, new Date(date).getUTCDay());
   const range = ([from, to]: [number, number]) => `${format.time(from, zone)} – ${format.time(to, zone)}`;
 
   return (
@@ -49,6 +53,11 @@ export function Today({ profile, reading, now }: { profile: Active; reading: Rea
         <p className="lead">{t(`guidance.${moon.house}`)}</p>
         <button className="btn" aria-expanded={why} onClick={() => setWhy(!why)}>{t("why")}</button>
         {why && <p className="note">{t("whyT", { sign: t(`sign.${moon.sign}`), house: moon.house, topic: t(`house.${moon.house}`) })}{reading.chart.ascendant === null && ` ${t("moonFirst")}`}</p>}
+        <dl className="lucky">
+          <div><dt>{t("luckyNo")}</dt><dd>{luck.numbers.join(", ")}</dd></div>
+          <div><dt>{t("luckyColor")}</dt><dd>{luck.planets.map((pl) => t(`color.${pl}`)).join(", ")}</dd></div>
+        </dl>
+        <Link className="btn primary ask-insights" href="/ask">{t("askReva")}</Link>
       </div>
     </>
   );

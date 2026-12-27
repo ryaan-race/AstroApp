@@ -183,3 +183,14 @@ button { cursor: pointer; }
 .krow b { font-size: 17px; font-weight: 600; }
 .kscore { font-weight: 700; color: var(--strong); white-space: nowrap; }
 .section.center { align-items: center; text-align: center; gap: 16px; }
+
+/* Daily lucky + Reva persona */
+.lucky { width: 100%; display: flex; gap: 28px; flex-wrap: wrap; margin: 0; }
+.lucky > div { display: flex; flex-direction: column; gap: 2px; }
+.lucky dt { color: var(--muted); font-size: 14px; }
+.lucky dd { margin: 0; font-size: 19px; font-weight: 700; }
+.ask-insights { margin-top: 4px; }
+.persona { display: flex; align-items: center; gap: 12px; }
+.persona h2 { font-size: 20px; font-weight: 700; line-height: 1.1; }
+.persona p { color: var(--muted); font-size: 14px; }
+.avatar { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, #ffd34d, var(--marigold)); color: var(--on-marigold); font-size: 20px; font-weight: 800; }

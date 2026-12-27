@@ -201,3 +201,7 @@ button { cursor: pointer; }
 .moondisc { width: 36px; height: 36px; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--line); }
 .moon b { display: block; font-size: 17px; font-weight: 700; }
 .moon .muted { font-size: 14px; }
+
+/* Period tabs (today / tomorrow / week / month) */
+.periods { display: flex; flex-wrap: wrap; gap: 8px; }
+.periods .chip[aria-selected="true"] { background: var(--strong); color: var(--on-strong); }

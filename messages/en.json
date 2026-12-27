@@ -332,5 +332,14 @@
     "5": "Waning Gibbous",
     "6": "Last Quarter",
     "7": "Waning Crescent"
+  },
+  "outlook": "Outlook",
+  "weekOutlook": "This week your attention moves across {topics}.",
+  "monthOutlook": "This month centres on {topic}.",
+  "span": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "week": "This week",
+    "month": "This month"
   }
 }

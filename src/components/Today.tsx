@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-import { panchang } from "@/lib/astro/chart";
+import { panchang, placementsAt } from "@/lib/astro/chart";
 import { lucky } from "@/lib/astro/lucky";
 import { moonPhase } from "@/lib/astro/moon";
 import { Link } from "@/i18n/routing";
@@ -12,22 +12,46 @@ import { zonedDate, zonedInstant } from "@/lib/time";
 import { PlaceField } from "./PlaceField";
 import { useFormat } from "./useFormat";
 
+const DAY = 86_400_000;
+const PERIODS = ["today", "tomorrow", "week", "month"] as const;
+type Period = (typeof PERIODS)[number];
+
 export function Today({ profile, reading, now }: { profile: Active; reading: Reading; now: number }) {
   const t = useTranslations(), format = useFormat();
   const [why, setWhy] = useState(false);
   const [moving, setMoving] = useState(false);
+  const [period, setPeriod] = useState<Period>("today");
   const { city } = profile, { zone } = city;
+  const { firstSign } = reading.chart;
   const date = zonedDate(now, zone);
   const almanac = useMemo(() => panchang(zonedInstant(date, "00:00", zone), new Date(date).getUTCDay(), city), [date, zone, city]);
-  const moon = reading.transits.find((p) => p.planet === "moon")!;
   const natalMoon = reading.chart.placements.find((p) => p.planet === "moon")!;
-  const luck = lucky(natalMoon.sign, new Date(date).getUTCDay());
   const mp = moonPhase(now);
   const litPct = Math.round(mp.illumination * 100);
   const moonBg = mp.phase <= 4
     ? `linear-gradient(90deg, var(--deep) ${100 - litPct}%, #eef3f6 ${100 - litPct}%)`
     : `linear-gradient(90deg, #eef3f6 ${litPct}%, var(--deep) ${litPct}%)`;
   const range = ([from, to]: [number, number]) => `${format.time(from, zone)} – ${format.time(to, zone)}`;
+
+  // Where the Moon sits for the chosen day (today or tomorrow), from real transits.
+  const dayMoon = useMemo(() => {
+    const instant = period === "tomorrow" ? now + DAY : now;
+    return placementsAt(instant, firstSign).find((p) => p.planet === "moon")!;
+  }, [period, now, firstSign]);
+  // The distinct life areas the Moon passes through over the next seven days.
+  const weekTopics = useMemo(() => {
+    const houses = new Set<number>();
+    for (let d = 0; d < 7; d++) houses.add(placementsAt(now + d * DAY, firstSign).find((p) => p.planet === "moon")!.house);
+    return [...houses].map((h) => t(`house.${h}`)).join(", ");
+  }, [now, firstSign, t]);
+  const sunHouse = reading.transits.find((p) => p.planet === "sun")!.house;
+  const dayWeekday = new Date(zonedDate(period === "tomorrow" ? now + DAY : now, zone)).getUTCDay();
+  const luck = lucky(natalMoon.sign, dayWeekday);
+
+  const daily = period === "today" || period === "tomorrow";
+  const outlook = period === "week" ? t("weekOutlook", { topics: weekTopics })
+    : period === "month" ? t("monthOutlook", { topic: t(`house.${sunHouse}`) })
+    : t(`guidance.${dayMoon.house}`);
 
   return (
     <>
@@ -59,14 +83,23 @@ export function Today({ profile, reading, now }: { profile: Active; reading: Rea
           <span className="moondisc" style={{ background: moonBg }} aria-hidden="true" />
           <div><b>{t(`moonPhase.${mp.phase}`)}</b><span className="muted">{t("moonIn", { sign: t(`sign.${mp.sign}`) })}</span></div>
         </div>
-        <h2>{t("forYou")}</h2>
-        <p className="lead">{t(`guidance.${moon.house}`)}</p>
-        <button className="btn" aria-expanded={why} onClick={() => setWhy(!why)}>{t("why")}</button>
-        {why && <p className="note">{t("whyT", { sign: t(`sign.${moon.sign}`), house: moon.house, topic: t(`house.${moon.house}`) })}{reading.chart.ascendant === null && ` ${t("moonFirst")}`}</p>}
-        <dl className="lucky">
-          <div><dt>{t("luckyNo")}</dt><dd>{luck.numbers.join(", ")}</dd></div>
-          <div><dt>{t("luckyColor")}</dt><dd>{luck.planets.map((pl) => t(`color.${pl}`)).join(", ")}</dd></div>
-        </dl>
+        <div className="periods" role="tablist" aria-label={t("outlook")}>
+          {PERIODS.map((p) => (
+            <button key={p} type="button" role="tab" aria-selected={period === p} className="chip" onClick={() => { setPeriod(p); setWhy(false); }}>
+              {t(`span.${p}`)}
+            </button>
+          ))}
+        </div>
+        <h2>{period === "today" ? t("forYou") : t(`span.${period}`)}</h2>
+        <p className="lead">{outlook}</p>
+        {daily && <>
+          <button className="btn" aria-expanded={why} onClick={() => setWhy(!why)}>{t("why")}</button>
+          {why && <p className="note">{t("whyT", { sign: t(`sign.${dayMoon.sign}`), house: dayMoon.house, topic: t(`house.${dayMoon.house}`) })}{reading.chart.ascendant === null && ` ${t("moonFirst")}`}</p>}
+          <dl className="lucky">
+            <div><dt>{t("luckyNo")}</dt><dd>{luck.numbers.join(", ")}</dd></div>
+            <div><dt>{t("luckyColor")}</dt><dd>{luck.planets.map((pl) => t(`color.${pl}`)).join(", ")}</dd></div>
+          </dl>
+        </>}
         <Link className="btn primary ask-insights" href="/ask">{t("askReva")}</Link>
       </div>
     </>

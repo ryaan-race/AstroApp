@@ -86,10 +86,46 @@ for (const r of oldIndia) {
   kept++;
 }
 
+// --- merge the dr5hn countries-states-cities set ------------------------------
+// It aggregates sources beyond GeoNames, so it carries towns GeoNames omits
+// (Arwal, Jehanabad, Madhepura, and many district seats). We keep our GeoNames
+// coordinates where a town already exists (more precise) and only ADD new names.
+const seenName = new Set(india.map((r) => fold(r[0])));
+let added = 0;
+try {
+  const csc = require("countries-states-cities/dist/lib/cities.json");
+  const stateJson = require("countries-states-cities/dist/lib/states.json");
+  const stateName = new Map(stateJson.filter((s) => s.country_code === "IN").map((s) => [s.id, s.name]));
+  for (const c of csc) {
+    if (c.country_code !== "IN") continue;
+    const name = (c.name || "").trim();
+    const lat = +c.latitude, lon = +c.longitude;
+    if (!/^[\p{L}][\p{L} .'-]{1,48}$/u.test(name)) continue;        // sane name
+    if (!(lat >= 6 && lat <= 37 && lon >= 68 && lon <= 98)) continue; // inside India
+    const key = fold(name);
+    if (seenName.has(key)) continue;
+    seenName.add(key);
+    india.push([name, stateName.get(c.state_id) || "", "IN", Math.round(lat * 1e4) / 1e4, Math.round(lon * 1e4) / 1e4, "", 0]);
+    added++;
+  }
+} catch { console.log("(countries-states-cities not installed — skipping dr5hn merge)"); }
+
+// --- curated district headquarters missing from every open dataset ------------
+// Hand-added with coordinates verified against official / Wikipedia sources,
+// because GeoNames and dr5hn both omit them. Keep this list short and accurate.
+const SUPPLEMENT = require("./places-supplement.json"); // [name, region, lat, lon]
+let supp = 0;
+for (const [name, region, lat, lon] of SUPPLEMENT) {
+  if (seenName.has(fold(name))) continue;
+  seenName.add(fold(name));
+  india.push([name, region, "IN", lat, lon, "", 0]);
+  supp++;
+}
+
 // --- write --------------------------------------------------------------------
 const out = [...india, ...world];
 fs.writeFileSync(OUT, JSON.stringify(out));
 const labelled = india.filter((r) => r[1]).length;
-console.log(`India: ${india.length} (cities500 ${inRows.length}, +${kept} kept from old), state-labelled ${labelled}/${india.length}`);
+console.log(`India: ${india.length} (cities500 ${inRows.length}, +${kept} kept, +${added} dr5hn, +${supp} curated), state-labelled ${labelled}/${india.length}`);
 console.log(`admin1 codes mapped to a state: ${Object.keys(stateOf).length}`);
 console.log(`World (unchanged): ${world.length}. Total: ${out.length}. Wrote ${OUT}`);

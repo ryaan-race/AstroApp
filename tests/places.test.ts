@@ -14,10 +14,14 @@ describe("place search", () => {
     expect(searchPlaces("bangalore")[0].name).toBe("Bengaluru");
   });
 
-  it("covers Bihar towns", () => {
+  it("covers Bihar towns and district headquarters", () => {
     for (const q of ["patna", "gaya", "bhagalpur", "darbhanga", "muzaffarpur"]) {
       expect(searchPlaces(q).some((p) => p.region === "Bihar")).toBe(true);
     }
+    // District seats that the open datasets omit, added by hand.
+    expect(searchPlaces("sasaram")[0]).toMatchObject({ name: "Sasaram", region: "Bihar" });
+    expect(searchPlaces("nagarkurnool")[0].region).toBe("Telangana");
+    expect(searchPlaces("chamarajanagar")[0].region).toBe("Karnataka");
   });
 
   it("puts the larger place first for a shared prefix", () => {

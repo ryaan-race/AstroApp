@@ -9,7 +9,7 @@ export function Welcome() {
   return (
     <main className="welcome">
       <div>
-        <div className="brand">Veda Ai</div>
+        <div className="brand">AstroVeda</div>
         <h1>{t("choose")}</h1>
         <nav className="langs" aria-label={t("lang")}>
           {LOCALES.map((id) => (

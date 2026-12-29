@@ -57,10 +57,10 @@ export function Today({ profile, reading, now }: { profile: Active; reading: Rea
   const share = async () => {
     const lines = [period === "today" ? t("forYou") : t(`span.${period}`), outlook];
     if (daily) lines.push(`\n${t("luckyNo")}: ${luck.numbers.join(", ")} · ${t("luckyColor")}: ${luck.planets.map((pl) => t(`color.${pl}`)).join(", ")}`);
-    lines.push("\nVeda Ai");
+    lines.push("\nAstroVeda");
     const text = lines.join("\n");
     try {
-      if (typeof navigator !== "undefined" && navigator.share) { await navigator.share({ title: "Veda Ai", text }); return; }
+      if (typeof navigator !== "undefined" && navigator.share) { await navigator.share({ title: "AstroVeda", text }); return; }
       await navigator.clipboard?.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);

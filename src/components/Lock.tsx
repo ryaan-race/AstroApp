@@ -20,7 +20,7 @@ export function Lock() {
   return (
     <main className="welcome lock">
       <form onSubmit={submit}>
-        <div className="brand">Veda Ai</div>
+        <div className="brand">AstroVeda</div>
         <div>
           <h1>{t("lockTitle")}</h1>
           <p className="welcome-sub">{t("lockSub")}</p>

@@ -51,7 +51,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className={`shell${APK ? " apk" : ""}`} data-tab={tab}>
       <header className="bar">
-        <div className="brand">Veda Ai</div>
+        <div className="brand">AstroVeda</div>
         <div className="person"><h2>{profile.name || t("unnamed")}</h2><p>{format.born(profile)}</p></div>
         <nav className="langlist" aria-label={t("lang")}>
           <p>{t("lang")}</p>

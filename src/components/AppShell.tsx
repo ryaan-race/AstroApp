@@ -7,6 +7,7 @@ import { LANGUAGES, LOCALES, Link, useRouter, type Locale } from "@/i18n/routing
 import { readBirth } from "@/lib/astro/reading";
 import { setActive, useProfile, useStore } from "@/lib/profile";
 import { Ask } from "./Ask";
+import { Settings } from "./Settings";
 import { Kundli } from "./Kundli";
 import { Match } from "./Match";
 import { Tarot } from "./Tarot";
@@ -56,7 +57,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           <p>{t("lang")}</p>
           {LOCALES.map((id) => <Link key={id} href={`/${tab}`} locale={id} lang={id} aria-current={id === locale || undefined}>{LANGUAGES[id]}</Link>)}
         </nav>
-        <Link className="langlink" href="/" aria-label={`${t("lang")}: ${LANGUAGES[locale]}`}>{LANGUAGES[locale]}</Link>
+        <div className="bar-end">
+          <Link className="langlink" href="/" aria-label={`${t("lang")}: ${LANGUAGES[locale]}`}>{LANGUAGES[locale]}</Link>
+          <Settings />
+        </div>
       </header>
       <nav className="people" aria-label={t("people")}>
         {store.people.map((p) => (

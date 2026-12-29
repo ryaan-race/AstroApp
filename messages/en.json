@@ -435,5 +435,25 @@
     "values": "Values",
     "trust": "Trust"
   },
-  "apkChat": "Asking Reva opens in the online version. Your kundli, daily guidance, horoscope, tarot and matching all work here, offline."
+  "apkChat": "Asking Reva opens in the online version. Your kundli, daily guidance, horoscope, tarot and matching all work here, offline.",
+  "lockTitle": "Enter your PIN",
+  "lockSub": "Veda Ai is locked.",
+  "pinLabel": "PIN",
+  "pinWrong": "Wrong PIN. Try again.",
+  "unlock": "Unlock",
+  "settings": "Settings",
+  "close": "Close",
+  "theme": "Appearance",
+  "theme_auto": "Automatic",
+  "theme_light": "Light",
+  "theme_dark": "Dark",
+  "appLock": "App lock",
+  "setPin": "Set a PIN",
+  "removePin": "Remove PIN",
+  "pinNew": "New 4-digit PIN",
+  "lockOnNote": "A PIN is set. Veda Ai asks for it when you open the app.",
+  "lockOffNote": "Lock Veda Ai with a 4-digit PIN.",
+  "logout": "Log out",
+  "share": "Share",
+  "copied": "Copied"
 }

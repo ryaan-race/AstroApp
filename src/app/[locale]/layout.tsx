@@ -9,6 +9,10 @@ import "@fontsource-variable/anek-tamil";
 import "@fontsource-variable/anek-gurmukhi";
 import "../globals.css";
 import { routing } from "@/i18n/routing";
+import { Gate } from "@/components/Gate";
+
+// Runs before paint so the saved theme and lock state apply with no flash.
+const BOOT = `try{var a=JSON.parse(localStorage.getItem('vedaai.account')||'{}');var t=a.theme;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;if(a.pin&&sessionStorage.getItem('vedaai.open')!=='1')document.documentElement.classList.add('locked');}catch(e){}`;
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -28,7 +32,8 @@ export default async function LocaleLayout({ children, params }: Params & { chil
   setRequestLocale(locale);
   return (
     <html lang={locale}>
-      <body><NextIntlClientProvider>{children}</NextIntlClientProvider></body>
+      <head><script dangerouslySetInnerHTML={{ __html: BOOT }} /></head>
+      <body><NextIntlClientProvider><Gate>{children}</Gate></NextIntlClientProvider></body>
     </html>
   );
 }

@@ -163,3 +163,32 @@ for (const colorScheme of ["light", "dark"] as const) {
     await page.screenshot({ path: `test-results/shots/${info.project.name}-${colorScheme}.png` });
   });
 }
+
+test("set a PIN, log out, unlock, and switch theme", async ({ page }) => {
+  await signedIn(page);
+  await page.goto("/en/today");
+  await expect(page.getByRole("heading", { name: "For you today" })).toBeVisible();
+
+  // Open settings and switch to a dark theme.
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  // Set an app-lock PIN.
+  await page.getByRole("button", { name: "Set a PIN" }).click();
+  await page.getByPlaceholder("New 4-digit PIN").fill("1234");
+  await page.getByRole("button", { name: "Save" }).click();
+
+  // Log out: the lock screen should appear.
+  await page.getByRole("button", { name: "Log out" }).click();
+  await expect(page.getByRole("heading", { name: "Enter your PIN" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "For you today" })).toBeHidden();
+
+  // A wrong PIN is refused, the right one lets us back in.
+  await page.getByLabel("PIN").fill("0000");
+  await page.getByRole("button", { name: "Unlock" }).click();
+  await expect(page.getByText("Wrong PIN. Try again.")).toBeVisible();
+  await page.getByLabel("PIN").fill("1234");
+  await page.getByRole("button", { name: "Unlock" }).click();
+  await expect(page.getByRole("heading", { name: "For you today" })).toBeVisible();
+});

@@ -2,7 +2,8 @@ import tzlookup from "tz-lookup";
 import rows from "@/data/places.json";
 import type { Place } from "@/lib/birth";
 
-type Row = [name: string, region: string, country: string, lat: number, lon: number];
+// India rows carry two extra fields; world rows keep the original five.
+type Row = [name: string, region: string, country: string, lat: number, lon: number, alts?: string, popK?: number];
 /** Names people type that differ from the GeoNames spelling. */
 const ALIASES: Record<string, string> = {
   howrah: "haora", kochi: "cochin", mysuru: "mysore", bangalore: "bengaluru", bombay: "mumbai", madras: "chennai", calcutta: "kolkata",
@@ -11,16 +12,37 @@ const ALIASES: Record<string, string> = {
   mangaluru: "mangalore", trichy: "tiruchirappalli", pondicherry: "puducherry", tuticorin: "thoothukudi", nasik: "nashik",
 };
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
-const index = (rows as Row[]).map((row) => ({ row, key: fold(row[0]) }));
 
-/** Up to seven listed cities whose name starts with the typed text, India first. Shared by the API route and the offline app. */
+// Each entry carries the city's own name plus any Latin alternate spellings
+// (so "Dhule" finds GeoNames "Dhulia", "Bangalore" finds "Bengaluru"), and the
+// population so the better-known place of two same-named towns comes first.
+const index = (rows as Row[]).map((row) => {
+  const keys = [fold(row[0]), ...(row[5] ? row[5].split("|") : [])];
+  return { row, keys, india: row[2] === "IN", pop: row[6] ?? 0 };
+});
+
+/** Up to seven listed places matching the typed text: name or alias, India and larger places first. */
 export function searchPlaces(raw: string): Place[] {
   const typed = fold(raw).slice(0, 60);
   if (typed.length < 2) return [];
-  const alias = typed.length >= 4 ? Object.keys(ALIASES).find((k) => k.startsWith(typed)) : undefined;
-  const keys = alias ? [ALIASES[alias], typed] : [typed];
-  const hits = keys.flatMap((q) => index.filter((c) => c.key.startsWith(q)))
-    .sort((a, b) => Number(b.row[2] === "IN") - Number(a.row[2] === "IN"));
-  return [...new Set(hits)].slice(0, 7).map(({ row: [name, region, country, lat, lon] }): Place =>
+  const alias = ALIASES[typed];
+  const queries = alias ? [alias, typed] : [typed];
+  const match = (keys: string[]) => {
+    let best = 0; // 2 = a name starts with the query, 1 = contains it
+    for (const k of keys) {
+      if (k.startsWith(typed) || (alias && k.startsWith(alias))) return 2;
+      if (queries.some((q) => k.includes(q))) best = 1;
+    }
+    return best;
+  };
+  const hits = index
+    .map((e) => ({ e, rank: match(e.keys) }))
+    .filter((h) => h.rank > 0)
+    .sort((a, b) =>
+      b.rank - a.rank ||
+      Number(b.e.india) - Number(a.e.india) ||
+      b.e.pop - a.e.pop ||
+      a.e.row[0].length - b.e.row[0].length);
+  return hits.slice(0, 7).map(({ e: { row: [name, region, country, lat, lon] } }): Place =>
     ({ name, region, country, lat, lon, zone: tzlookup(lat, lon) }));
 }

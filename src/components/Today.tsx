@@ -21,6 +21,7 @@ export function Today({ profile, reading, now }: { profile: Active; reading: Rea
   const [why, setWhy] = useState(false);
   const [moving, setMoving] = useState(false);
   const [period, setPeriod] = useState<Period>("today");
+  const [copied, setCopied] = useState(false);
   const { city } = profile, { zone } = city;
   const { firstSign } = reading.chart;
   const date = zonedDate(now, zone);
@@ -52,6 +53,19 @@ export function Today({ profile, reading, now }: { profile: Active; reading: Rea
   const outlook = period === "week" ? t("weekOutlook", { topics: weekTopics })
     : period === "month" ? t("monthOutlook", { topic: t(`house.${sunHouse}`) })
     : t(`guidance.${dayMoon.house}`);
+
+  const share = async () => {
+    const lines = [period === "today" ? t("forYou") : t(`span.${period}`), outlook];
+    if (daily) lines.push(`\n${t("luckyNo")}: ${luck.numbers.join(", ")} · ${t("luckyColor")}: ${luck.planets.map((pl) => t(`color.${pl}`)).join(", ")}`);
+    lines.push("\nVeda Ai");
+    const text = lines.join("\n");
+    try {
+      if (typeof navigator !== "undefined" && navigator.share) { await navigator.share({ title: "Veda Ai", text }); return; }
+      await navigator.clipboard?.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch { /* cancelled or blocked */ }
+  };
 
   return (
     <>
@@ -100,6 +114,12 @@ export function Today({ profile, reading, now }: { profile: Active; reading: Rea
             <div><dt>{t("luckyColor")}</dt><dd>{luck.planets.map((pl) => t(`color.${pl}`)).join(", ")}</dd></div>
           </dl>
         </>}
+        <div className="share-row">
+          <button type="button" className="btn share" onClick={share}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>
+            {copied ? t("copied") : t("share")}
+          </button>
+        </div>
         {process.env.NEXT_PUBLIC_APK !== "1" && <Link className="btn primary ask-insights" href="/ask">{t("askReva")}</Link>}
       </div>
     </>

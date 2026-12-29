@@ -1,22 +1,40 @@
 :root {
   color-scheme: light dark;
-  --ink: light-dark(#10302b, #e6efeb);
-  --muted: light-dark(#49615b, #a9beb7);
-  --ground: light-dark(#eef3f0, #0b1f1b);
-  --panel: light-dark(#e3ebe6, #102823);
-  --card: light-dark(#ffffff, #17342e);
-  --soft: light-dark(#d3e1da, #234840);
-  --line: light-dark(#c9d6d0, #2c5148);
-  --edge: light-dark(#6f857e, #7d978f);
-  --deep: light-dark(#0e3b34, #0e3b34);
-  --strong: light-dark(#0e3b34, #bfe0d5);
-  --on-strong: light-dark(#ffffff, #0b1f1b);
+  /* Light theme defaults. Plain values (not light-dark()) so older Android
+     WebViews (< v123) still render colours; dark overrides follow below. */
+  --ink: #10302b;
+  --muted: #49615b;
+  --ground: #eef3f0;
+  --panel: #e3ebe6;
+  --card: #ffffff;
+  --soft: #d3e1da;
+  --line: #c9d6d0;
+  --edge: #6f857e;
+  --deep: #0e3b34;
+  --strong: #0e3b34;
+  --on-strong: #ffffff;
   --on-deep-soft: #cfe0da;
   --marigold: #f5b301;
   --on-marigold: #10302b;
-  --danger: light-dark(#a32a10, #ff9c82);
+  --danger: #a32a10;
   --hatch: repeating-linear-gradient(135deg, #e9583a 0 5px, #8e2712 5px 10px);
   --font: "Anek Latin Variable", "Anek Devanagari Variable", "Anek Tamil Variable", "Anek Gurmukhi Variable", "Noto Sans", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6efeb;
+    --muted: #a9beb7;
+    --ground: #0b1f1b;
+    --panel: #102823;
+    --card: #17342e;
+    --soft: #234840;
+    --line: #2c5148;
+    --edge: #7d978f;
+    --deep: #0e3b34;
+    --strong: #bfe0d5;
+    --on-strong: #0b1f1b;
+    --danger: #ff9c82;
+  }
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.5 var(--font); -webkit-text-size-adjust: 100%; }

@@ -19,6 +19,9 @@
   --danger: #a32a10;
   --hatch: repeating-linear-gradient(135deg, #e9583a 0 5px, #8e2712 5px 10px);
   --font: "Anek Latin Variable", "Anek Devanagari Variable", "Anek Tamil Variable", "Anek Gurmukhi Variable", "Noto Sans", sans-serif;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(16, 48, 43, 0.05), 0 6px 18px rgba(16, 48, 43, 0.08);
+  --hero-grad: linear-gradient(158deg, #124a41 0%, #0e3b34 52%, #0a2b26 100%);
 }
 /* Dark palette: when the OS is dark (unless the user forced light), or when the
    user forces dark. Declared twice because a selector list can't cross @media. */
@@ -27,12 +30,16 @@
     --ink: #e6efeb; --muted: #a9beb7; --ground: #0b1f1b; --panel: #102823;
     --card: #17342e; --soft: #234840; --line: #2c5148; --edge: #7d978f;
     --deep: #0e3b34; --strong: #bfe0d5; --on-strong: #0b1f1b; --danger: #ff9c82;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px rgba(0, 0, 0, 0.32);
+    --hero-grad: linear-gradient(158deg, #16463d 0%, #10332c 55%, #0a241f 100%);
   }
 }
 :root[data-theme="dark"] {
   --ink: #e6efeb; --muted: #a9beb7; --ground: #0b1f1b; --panel: #102823;
   --card: #17342e; --soft: #234840; --line: #2c5148; --edge: #7d978f;
   --deep: #0e3b34; --strong: #bfe0d5; --on-strong: #0b1f1b; --danger: #ff9c82;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px rgba(0, 0, 0, 0.32);
+  --hero-grad: linear-gradient(158deg, #16463d 0%, #10332c 55%, #0a241f 100%);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -49,7 +56,8 @@ button { cursor: pointer; }
 .small { font-size: 15px; line-height: 1.4; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--strong); border-radius: 10px; background: transparent; color: var(--strong); font-size: 16px; font-weight: 600; line-height: 1.25; text-decoration: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1.5px solid var(--strong); border-radius: 12px; background: transparent; color: var(--strong); font-size: 16px; font-weight: 600; line-height: 1.25; text-decoration: none; }
+.btn.primary { box-shadow: 0 4px 14px rgba(245, 179, 1, 0.3); }
 .btn[aria-pressed="true"] { background: var(--strong); color: var(--on-strong); }
 .btn.primary { width: 100%; min-height: 54px; border: 0; background: var(--marigold); color: var(--on-marigold); font-size: 18px; }
 .btn.plain { border-color: transparent; padding-inline: 0; text-decoration: underline; text-underline-offset: 4px; }
@@ -119,7 +127,7 @@ button { cursor: pointer; }
 }
 
 /* Today */
-.hero { background: var(--deep); color: #fff; padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 16px; container-type: inline-size; }
+.hero { background: var(--hero-grad); color: #fff; padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 16px; container-type: inline-size; }
 .date { display: flex; align-items: center; gap: 16px; }
 .date b { color: var(--marigold); font-size: clamp(96px, 33cqi, 128px); font-weight: 800; line-height: 0.8; letter-spacing: -0.04em; padding-top: 14px; font-variant-numeric: lining-nums; }
 .date div { min-width: 0; font-size: 15px; line-height: 1.3; text-wrap: balance; display: flex; flex-direction: column; gap: 3px; }
@@ -138,17 +146,17 @@ button { cursor: pointer; }
 .times .marker { width: 3px; margin-inline: 7.5px; border-radius: 0; background: #fff; }
 .times b { display: block; font-weight: 600; }
 .hero .btn { color: #fff; font-size: 15px; align-self: flex-start; }
-.section { padding: 20px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.section { padding: 20px 20px 28px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .section > * { max-width: 100%; }
-.section h2 { font-size: 22px; font-weight: 600; line-height: 1.25; }
-.lead { font-size: 18px; text-wrap: pretty; }
-.note { padding: 14px 16px; border-radius: 10px; background: var(--soft); font-size: 16px; }
+.section h2 { font-size: 23px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.lead { font-size: 18px; line-height: 1.5; text-wrap: pretty; }
+.note { padding: 14px 16px; border-radius: 12px; background: var(--soft); font-size: 16px; line-height: 1.45; }
 
 /* Kundli */
 .section .name { font-size: 28px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
 .toggle { display: flex; gap: 8px; width: 100%; }
 .toggle .btn { flex: 1; padding: 6px 8px; font-size: 15px; }
-.kundli { width: 100%; max-width: 380px; align-self: center; border: 2px solid #0e3b34; background: #fff; }
+.kundli { width: 100%; max-width: 380px; align-self: center; border: 1.5px solid #0e3b34; border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
 .kundli g { cursor: pointer; }
 .kundli polygon { fill: #fff; stroke: #0e3b34; stroke-width: 1.5; }
 .kundli .on polygon { fill: var(--marigold); }
@@ -156,9 +164,10 @@ button { cursor: pointer; }
 .kundli .num { font-size: 10px; font-weight: 400; }
 .kundli .bhava { font-size: 8px; font-weight: 600; fill: #6f857e; letter-spacing: .02em; }
 .houses { width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-.houses button { min-height: 44px; border: 0; border-radius: 10px; background: var(--soft); font-weight: 600; }
+.houses button { min-height: 44px; border: 0; border-radius: 12px; background: var(--soft); font-weight: 600; }
+.houses [aria-pressed="true"] { box-shadow: 0 2px 8px rgba(16, 48, 43, 0.18); }
 .houses [aria-pressed="true"] { background: var(--marigold); color: var(--on-marigold); }
-.card { width: 100%; padding: 14px 16px; border-radius: 12px; background: var(--card); display: flex; flex-direction: column; gap: 4px; line-height: 1.4; }
+.card { width: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px; line-height: 1.4; }
 .card h3, .period h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
 .period { width: 100%; display: flex; flex-direction: column; gap: 8px; }
 .track { height: 12px; border-radius: 6px; background: var(--line); overflow: hidden; }
@@ -174,7 +183,8 @@ button { cursor: pointer; }
 .theirs { white-space: pre-line; text-wrap: pretty; }
 .card h4 { margin: 0; color: var(--muted); font-size: 15px; font-weight: 600; }
 .card li { font-size: 15px; }
-.chip { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--soft); font-size: 15px; font-weight: 600; line-height: 1.25; text-align: left; }
+.chip { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--soft); font-size: 15px; font-weight: 600; line-height: 1.25; text-align: left; }
+.periods .chip[aria-selected="true"], .people .chip[aria-pressed="true"] { box-shadow: 0 2px 8px rgba(16, 48, 43, 0.18); }
 .composer { flex: none; padding: 10px 16px 8px; border-top: 1px solid var(--line); background: var(--ground); display: flex; flex-direction: column; gap: 6px; }
 .composer .input { flex: 1; min-width: 0; height: 48px; border-radius: 12px; }
 .composer .row { flex-wrap: nowrap; }
@@ -207,7 +217,7 @@ button { cursor: pointer; }
 .section.center { align-items: center; text-align: center; gap: 16px; }
 
 /* Daily lucky + Reva persona */
-.lucky { width: 100%; display: flex; gap: 28px; flex-wrap: wrap; margin: 0; }
+.lucky { width: 100%; display: flex; gap: 28px; flex-wrap: wrap; margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
 .lucky > div { display: flex; flex-direction: column; gap: 2px; }
 .lucky dt { color: var(--muted); font-size: 14px; }
 .lucky dd { margin: 0; font-size: 19px; font-weight: 700; }
@@ -218,8 +228,8 @@ button { cursor: pointer; }
 .avatar { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, #ffd34d, var(--marigold)); color: var(--on-marigold); font-size: 20px; font-weight: 800; }
 
 /* Moon phase */
-.moon { display: flex; align-items: center; gap: 12px; width: 100%; }
-.moondisc { width: 36px; height: 36px; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--line); }
+.moon { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+.moondisc { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; border: 1px solid var(--line); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.03); }
 .moon b { display: block; font-size: 17px; font-weight: 700; }
 .moon .muted { font-size: 14px; }
 
@@ -230,7 +240,7 @@ button { cursor: pointer; }
 /* Tarot */
 .tarot .muted { font-size: 15px; line-height: 1.5; }
 .spread { display: flex; flex-direction: column; gap: 12px; }
-.tcard { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 16px; text-align: center; }
+.tcard { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); padding: 18px 16px; text-align: center; }
 .tcard .tlabel { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .tface { margin: 8px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .troman { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; padding: 2px 12px; border-radius: 999px; background: var(--marigold); color: var(--on-marigold); font-size: 19px; font-weight: 800; line-height: 1.4; }

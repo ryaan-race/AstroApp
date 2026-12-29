@@ -6,10 +6,18 @@ describe("place search", () => {
     expect(searchPlaces("p")).toHaveLength(0);
   });
 
-  it("finds a city by its common modern name even when GeoNames uses an old one", () => {
-    expect(searchPlaces("dhule")[0].name.toLowerCase()).toContain("dhul"); // Dhulia
-    expect(searchPlaces("chandrapur").some((p) => p.region === "Maharashtra")).toBe(true); // Chanda
+  it("finds a city by its common modern name and shows that name, not the archaic one", () => {
+    expect(searchPlaces("dhule")[0].name).toBe("Dhule"); // GeoNames: Dhulia
+    expect(searchPlaces("munger")[0]).toMatchObject({ name: "Munger", region: "Bihar" }); // GeoNames: Monghyr
+    expect(searchPlaces("chhapra")[0]).toMatchObject({ name: "Chhapra", region: "Bihar" }); // GeoNames: Chapra
+    expect(searchPlaces("chandrapur")[0]).toMatchObject({ name: "Chandrapur", region: "Maharashtra" }); // GeoNames: Chanda
     expect(searchPlaces("bangalore")[0].name).toBe("Bengaluru");
+  });
+
+  it("covers Bihar towns", () => {
+    for (const q of ["patna", "gaya", "bhagalpur", "darbhanga", "muzaffarpur"]) {
+      expect(searchPlaces(q).some((p) => p.region === "Bihar")).toBe(true);
+    }
   });
 
   it("puts the larger place first for a shared prefix", () => {

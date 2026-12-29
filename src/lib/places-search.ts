@@ -43,6 +43,21 @@ export function searchPlaces(raw: string): Place[] {
       Number(b.e.india) - Number(a.e.india) ||
       b.e.pop - a.e.pop ||
       a.e.row[0].length - b.e.row[0].length);
-  return hits.slice(0, 7).map(({ e: { row: [name, region, country, lat, lon] } }): Place =>
-    ({ name, region, country, lat, lon, zone: tzlookup(lat, lon) }));
+  return hits.slice(0, 7).map(({ e }): Place => {
+    const [, region, country, lat, lon] = e.row;
+    return { name: display(e.keys, e.row[0]), region, country, lat, lon, zone: tzlookup(lat, lon) };
+  });
+
+  // Show the name the person typed (e.g. "Munger", "Chhapra") rather than the
+  // archaic GeoNames spelling ("Monghyr", "Chapra"), when an alias matched.
+  function display(keys: string[], primary: string): string {
+    if (keys[0].startsWith(typed) || (alias && keys[0].startsWith(alias))) return primary;
+    for (let i = 1; i < keys.length; i++) {
+      const k = keys[i];
+      if ((k.startsWith(typed) || (alias && k.startsWith(alias))) && k.length >= 4 && /^[\p{L} ]+$/u.test(k)) {
+        return k.replace(/\b\p{L}/gu, (c) => c.toUpperCase());
+      }
+    }
+    return primary;
+  }
 }

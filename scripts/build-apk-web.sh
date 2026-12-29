@@ -10,9 +10,11 @@ trap cleanup EXIT
 rm -rf out
 APK=1 NEXT_PUBLIC_APK=1 npx next build
 # No middleware in a static export, so redirect the root to the default locale.
+# Capacitor serves "/" as index.html but does NOT serve a folder like /en/ as its
+# index.html, so point the root at a real file.
 cat > out/index.html <<'HTML'
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Reva</title>
-<meta http-equiv="refresh" content="0; url=./en/"><script>location.replace("./en/")</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Veda Ai</title>
+<meta http-equiv="refresh" content="0; url=./en/index.html"><script>location.replace("./en/index.html")</script>
 </head><body></body></html>
 HTML
 echo "Static export ready in ./out"

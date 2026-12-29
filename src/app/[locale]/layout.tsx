@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale });
-  return { title: { default: "AstroApp", template: "%s | AstroApp" }, description: t("askEmpty") };
+  return { title: { default: "Veda Ai", template: "%s | Veda Ai" }, description: t("askEmpty") };
 }
 
 export default async function LocaleLayout({ children, params }: Params & { children: ReactNode }) {

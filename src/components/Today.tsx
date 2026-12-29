@@ -100,7 +100,7 @@ export function Today({ profile, reading, now }: { profile: Active; reading: Rea
             <div><dt>{t("luckyColor")}</dt><dd>{luck.planets.map((pl) => t(`color.${pl}`)).join(", ")}</dd></div>
           </dl>
         </>}
-        <Link className="btn primary ask-insights" href="/ask">{t("askReva")}</Link>
+        {process.env.NEXT_PUBLIC_APK !== "1" && <Link className="btn primary ask-insights" href="/ask">{t("askReva")}</Link>}
       </div>
     </>
   );

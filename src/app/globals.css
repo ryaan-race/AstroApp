@@ -93,6 +93,7 @@ button { cursor: pointer; }
   .bar .langlist a { min-height: 44px; display: flex; align-items: center; padding: 4px 12px; border-radius: 10px; color: #fff; font-size: 18px; font-weight: 600; text-decoration: none; }
   .bar .langlist a[aria-current] { background: var(--marigold); color: var(--on-marigold); }
   .panels { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .shell.apk .panels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .shell[data-tab] .p-today, .shell[data-tab] .p-kundli, .shell[data-tab] .p-match, .shell[data-tab] .p-tarot { display: block; }
   .shell[data-tab] .p-ask { display: flex; }
 }

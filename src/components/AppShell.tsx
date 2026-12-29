@@ -43,10 +43,14 @@ export function AppShell({ children }: { children: ReactNode }) {
   const reading = useMemo(() => (profile && hour ? readBirth(profile, hour) : null), [profile, hour]);
   if (!store || !profile || !now || !reading) return <main className="waiting muted">{t("loading")}</main>;
 
+  // The offline app has no astrologer, so it drops the Ask tab.
+  const APK = process.env.NEXT_PUBLIC_APK === "1";
+  const tabKeys = (Object.keys(TABS) as Tab[]).filter((key) => !(APK && key === "ask"));
+
   return (
-    <div className="shell" data-tab={tab}>
+    <div className={`shell${APK ? " apk" : ""}`} data-tab={tab}>
       <header className="bar">
-        <div className="brand">Reva</div>
+        <div className="brand">Veda Ai</div>
         <div className="person"><h2>{profile.name || t("unnamed")}</h2><p>{format.born(profile)}</p></div>
         <nav className="langlist" aria-label={t("lang")}>
           <p>{t("lang")}</p>
@@ -66,12 +70,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         <section className="panel p-today" aria-label={t("today")} key={`today-${profile.id}`}><Today profile={profile} reading={reading} now={now} /></section>
         <section className="panel p-kundli" aria-label={t("kundli")} key={`kundli-${profile.id}`}><Kundli profile={profile} reading={reading} now={now} /></section>
         <section className="panel p-match" aria-label={t("match")}><Match store={store} now={now} /></section>
-        <section className="panel p-ask" aria-label={t("ask")} key={`ask-${profile.id}`}><Ask profile={profile} reading={reading} /></section>
+        {!APK && <section className="panel p-ask" aria-label={t("ask")} key={`ask-${profile.id}`}><Ask profile={profile} reading={reading} /></section>}
         <section className="panel p-tarot" aria-label={t("tarot")}><Tarot profile={profile} now={now} /></section>
         {children}
       </main>
       <nav className="tabs" aria-label={t("navTitle")}>
-        {(Object.keys(TABS) as Tab[]).map((key) => (
+        {tabKeys.map((key) => (
           <Link key={key} href={`/${key}`} aria-current={key === tab ? "page" : undefined}>
             <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">{TABS[key]}</svg>
             {t(key)}

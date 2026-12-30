@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link } from "@/i18n/routing";
-import { houseFrom, mahadashas, type Planet } from "@/lib/astro/chart";
+import { houseFrom, mahadashas, vargaSign, VARGAS, type Planet, type Varga } from "@/lib/astro/chart";
 import { yogasOf } from "@/lib/astro/yogas";
 import type { Reading } from "@/lib/astro/reading";
 import type { Active } from "@/lib/profile";
@@ -27,15 +27,14 @@ const SOUTH = [[1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [3, 3], [2, 3], [1, 3], [
 export function Kundli({ profile, reading, now }: { profile: Active; reading: Reading; now: number }) {
   const t = useTranslations(), locale = useLocale(), format = useFormat();
   const [style, setStyle] = useState<"north" | "south">(locale === "ta" ? "south" : "north");
-  const [divisional, setDivisional] = useState(false);
+  const [varga, setVarga] = useState<Varga>(1);
   const [house, setHouse] = useState(1);
   const { chart, dasha } = reading;
 
-  // The navamsa rising sign needs an exact birth time, so without one that chart also starts from the Moon.
-  const navamsa = (longitude: number) => Math.floor((longitude * 108) / 360) % 12;
+  // A divisional chart's rising sign needs an exact birth time, so without one it also starts from the Moon.
   const moon = chart.placements.find((p) => p.planet === "moon")!;
-  const first = divisional ? navamsa(chart.ascendant ?? moon.longitude) : chart.firstSign;
-  const inHouse = (h: number) => chart.placements.filter((p) => houseFrom(first, divisional ? p.navamsa : p.sign) === h);
+  const first = vargaSign(chart.ascendant ?? moon.longitude, varga);
+  const inHouse = (h: number) => chart.placements.filter((p) => houseFrom(first, vargaSign(p.longitude, varga)) === h);
   const signIn = (h: number) => (first + h - 1) % 12;
 
   return (
@@ -45,13 +44,14 @@ export function Kundli({ profile, reading, now }: { profile: Active; reading: Re
         <p className="small muted">{format.born(profile)}</p>
         <p className="small muted">{chart.ascendant === null ? t("moonFirst") : t("fRising", { sign: t(`sign.${chart.firstSign}`) })}</p>
       </div>
-      <div className="toggle">
-        {[false, true].map((d) => <button key={String(d)} className="btn" aria-pressed={divisional === d} onClick={() => setDivisional(d)}>{t(d ? "navamsa" : "birthChart")}</button>)}
+      <div className="toggle" role="group" aria-label={t("birthChart")}>
+        {VARGAS.map((n) => <button key={n} className="btn" aria-pressed={varga === n} onClick={() => setVarga(n)}>D{n}</button>)}
       </div>
+      <p className="small muted"><b>{t(`varga.${varga}.name`)}</b> (D{varga}) — {t(`varga.${varga}.use`)}</p>
       <div className="toggle">
         {(["north", "south"] as const).map((s) => <button key={s} className="btn" aria-pressed={style === s} onClick={() => setStyle(s)}>{t(s)}</button>)}
       </div>
-      <svg className="kundli" viewBox={style === "north" ? "-38 -20 376 340" : "0 0 300 300"} role="img" aria-label={t(divisional ? "navamsa" : "birthChart")}>
+      <svg className="kundli" viewBox={style === "north" ? "-38 -20 376 340" : "0 0 300 300"} role="img" aria-label={t(`varga.${varga}.name`)}>
         {Array.from({ length: 12 }, (_, i) => {
           const h = i + 1;
           const [col, row] = SOUTH[signIn(h)].map((n) => n * 75);
@@ -96,6 +96,14 @@ export function Kundli({ profile, reading, now }: { profile: Active; reading: Re
             <summary>{t("allPeriods")}</summary>
             <ul>{mahadashas(reading.birth).map((p) => <li key={p.start}><b>{t(`planet.${p.lord}`)}</b><br />{t("from", { start: format.day(Math.max(p.start, reading.birth)), end: format.day(p.end) })}</li>)}</ul>
           </details>
+        </div>
+      )}
+      {dasha && (
+        <div className="card">
+          <p className="small muted">{t("remediesTitle")}</p>
+          <h3>{t(`planet.${dasha.maha.lord}`)}</h3>
+          <p>{t(`remedy.${dasha.maha.lord}`)}</p>
+          <p className="small muted">{t("remediesNote")}</p>
         </div>
       )}
       <Link className="btn" href="/birth">{t("edit")}</Link>

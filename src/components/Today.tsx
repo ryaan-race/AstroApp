@@ -19,6 +19,7 @@ type Period = (typeof PERIODS)[number];
 export function Today({ profile, reading, now }: { profile: Active; reading: Reading; now: number }) {
   const t = useTranslations(), format = useFormat();
   const [why, setWhy] = useState(false);
+  const [sky, setSky] = useState(false);
   const [moving, setMoving] = useState(false);
   const [period, setPeriod] = useState<Period>("today");
   const [copied, setCopied] = useState(false);
@@ -106,6 +107,7 @@ export function Today({ profile, reading, now }: { profile: Active; reading: Rea
         </div>
         <h2>{period === "today" ? t("forYou") : t(`span.${period}`)}</h2>
         <p className="lead">{outlook}</p>
+        {reading.dasha && <p className="small muted">{t("dashaFocus", { maha: t(`planet.${reading.dasha.maha.lord}`), theme: t(`planetTheme.${reading.dasha.maha.lord}`) })}</p>}
         {daily && <>
           <button className="btn" aria-expanded={why} onClick={() => setWhy(!why)}>{t("why")}</button>
           {why && <p className="note">{t("whyT", { sign: t(`sign.${dayMoon.sign}`), house: dayMoon.house, topic: t(`house.${dayMoon.house}`) })}{reading.chart.ascendant === null && ` ${t("moonFirst")}`}</p>}
@@ -114,6 +116,12 @@ export function Today({ profile, reading, now }: { profile: Active; reading: Rea
             <div><dt>{t("luckyColor")}</dt><dd>{luck.planets.map((pl) => t(`color.${pl}`)).join(", ")}</dd></div>
           </dl>
         </>}
+        <div className="card">
+          <button className="btn plain" aria-expanded={sky} onClick={() => setSky(!sky)}>{t("transitsTitle")}</button>
+          {sky && <ul className="transit-list">{reading.transits.map((p) => (
+            <li key={p.planet}><b>{t(`planet.${p.planet}`)}</b> — {t(`sign.${p.sign}`)} · {t("houseWord")} {p.house}{p.retrograde && p.planet !== "rahu" && p.planet !== "ketu" ? ` (${t("retro")})` : ""}</li>
+          ))}</ul>}
+        </div>
         <div className="share-row">
           <button type="button" className="btn share" onClick={share}>
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></svg>

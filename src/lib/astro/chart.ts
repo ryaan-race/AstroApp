@@ -78,6 +78,32 @@ export function siderealAscendant(when: number, latitude: number, longitude: num
 export const signOf = (longitude: number) => Math.floor(longitude / 30);
 export const houseFrom = (firstSign: number, sign: number) => mod(sign - firstSign, 12) + 1;
 
+/** Divisional charts (vargas) we offer. D1 is the birth (Rasi) chart. */
+export const VARGAS = [1, 3, 7, 9, 10, 12] as const;
+export type Varga = (typeof VARGAS)[number];
+
+/**
+ * The sign (0..11) a sidereal longitude falls in within divisional chart D<n>,
+ * by the classical Parasara starting rules. "Odd sign" means a 1-based odd sign
+ * (Aries, Gemini, ... = even 0-based index).
+ */
+export function vargaSign(longitude: number, n: Varga): number {
+  const sign = signOf(longitude);
+  if (n === 1) return sign;
+  const part = Math.floor(((longitude % 30) * n) / 30); // which of the n divisions, 0..n-1
+  const odd = sign % 2 === 0;
+  let start: number;
+  switch (n) {
+    case 3: return mod(sign + [0, 4, 8][part], 12);        // Drekkana: 1st/5th/9th from the sign
+    case 7: start = odd ? sign : mod(sign + 6, 12); break; // Saptamsa
+    case 9: start = [0, 9, 6, 3][sign % 4]; break;         // Navamsa, by element (fire/earth/air/water)
+    case 10: start = odd ? sign : mod(sign + 8, 12); break; // Dasamsa
+    case 12: start = sign; break;                           // Dwadasamsa
+    default: start = sign;
+  }
+  return mod(start + part, 12);
+}
+
 function isRetrograde(planet: Planet, when: number) {
   if (planet === "sun" || planet === "moon") return false;
   const step = 3_600_000;

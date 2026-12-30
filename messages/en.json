@@ -491,5 +491,57 @@
       "name": "Sasa",
       "text": "Authority, discipline and influence."
     }
+  },
+  "varga": {
+    "1": {
+      "name": "Rasi",
+      "use": "Your whole life and self."
+    },
+    "3": {
+      "name": "Drekkana",
+      "use": "Siblings, courage and drive."
+    },
+    "7": {
+      "name": "Saptamsa",
+      "use": "Children and progeny."
+    },
+    "9": {
+      "name": "Navamsa",
+      "use": "Marriage and inner strength."
+    },
+    "10": {
+      "name": "Dasamsa",
+      "use": "Career, work and status."
+    },
+    "12": {
+      "name": "Dwadasamsa",
+      "use": "Parents and ancestry."
+    }
+  },
+  "transitsTitle": "Where the planets are now",
+  "remediesTitle": "Suggestion for your period",
+  "remediesNote": "A traditional suggestion, not a rule — follow your own judgment and beliefs.",
+  "dashaFocus": "Your current period ({maha}) brings a focus on {theme}.",
+  "planetTheme": {
+    "sun": "confidence, recognition and leadership",
+    "moon": "emotions, home and the mind",
+    "mars": "energy, effort and courage",
+    "mercury": "learning, business and communication",
+    "jupiter": "growth, wisdom and good fortune",
+    "venus": "relationships, comfort and creativity",
+    "saturn": "discipline, patience and hard-earned gains",
+    "rahu": "ambition, change and the unconventional",
+    "ketu": "detachment, insight and spirituality"
+  },
+  "remedy": {
+    "sun": "Offer water to the morning sun and honour your father and elders.",
+    "moon": "Respect your mother and keep a calm, steady routine.",
+    "mars": "Channel energy into exercise and help your siblings.",
+    "mercury": "Study, write, and support students or green causes.",
+    "jupiter": "Seek learning and guidance, and be generous and honest.",
+    "venus": "Value harmony and art, and be kind in relationships.",
+    "saturn": "Serve the elderly and workers, and be disciplined and fair.",
+    "rahu": "Avoid shortcuts and keep clear intentions and steady routines.",
+    "ketu": "Make time for quiet reflection or prayer."
   }
 }

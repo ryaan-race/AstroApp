@@ -154,7 +154,7 @@ button { cursor: pointer; }
 
 /* Kundli */
 .section .name { font-size: 28px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
-.toggle { display: flex; gap: 8px; width: 100%; }
+.toggle { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
 .toggle .btn { flex: 1; padding: 6px 8px; font-size: 15px; }
 .kundli { width: 100%; max-width: 380px; align-self: center; border: 1.5px solid #0e3b34; border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
 .kundli g { cursor: pointer; }

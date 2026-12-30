@@ -64,7 +64,7 @@ test("the chart explains a house", async ({ page }) => {
   await page.getByRole("button", { name: "House 11", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Income and friends" })).toBeVisible();
   await expect(page.locator(".card li").locator("visible=true")).toHaveText(["Mars", "Venus"]);
-  await page.getByRole("button", { name: "Navamsa" }).click();
+  await page.getByRole("button", { name: "D9", exact: true }).click();
   await page.getByRole("button", { name: "South Indian" }).click();
   await fits(page);
 });

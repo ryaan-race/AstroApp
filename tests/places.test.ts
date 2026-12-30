@@ -24,6 +24,16 @@ describe("place search", () => {
     expect(searchPlaces("chamarajanagar")[0].region).toBe("Karnataka");
   });
 
+  it("shows clean names, with no combining diacritics or 'District' suffix", () => {
+    // Nalanda/Rohtas/Vaishali used to display as Nālanda/Rohtās/Vaishāli.
+    for (const q of ["nalanda", "rohtas", "vaishali"]) {
+      const top = searchPlaces(q)[0];
+      expect(top.region).toBe("Bihar");
+      expect(top.name.normalize("NFD")).toBe(top.name); // no combining marks
+      expect(top.name).not.toMatch(/ District$/i);
+    }
+  });
+
   it("puts the larger place first for a shared prefix", () => {
     const r = searchPlaces("mumb").map((p) => p.name);
     expect(r[0]).toBe("Mumbai");

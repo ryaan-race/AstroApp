@@ -129,3 +129,6 @@ const labelled = india.filter((r) => r[1]).length;
 console.log(`India: ${india.length} (cities500 ${inRows.length}, +${kept} kept, +${added} dr5hn, +${supp} curated), state-labelled ${labelled}/${india.length}`);
 console.log(`admin1 codes mapped to a state: ${Object.keys(stateOf).length}`);
 console.log(`World (unchanged): ${world.length}. Total: ${out.length}. Wrote ${OUT}`);
+
+// Clean India display names (strip diacritics / "District", dedupe).
+require("./normalize-india-names.cjs");

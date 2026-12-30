@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link } from "@/i18n/routing";
 import { houseFrom, mahadashas, type Planet } from "@/lib/astro/chart";
+import { yogasOf } from "@/lib/astro/yogas";
 import type { Reading } from "@/lib/astro/reading";
 import type { Active } from "@/lib/profile";
 import { useFormat } from "./useFormat";
@@ -75,6 +76,15 @@ export function Kundli({ profile, reading, now }: { profile: Active; reading: Re
         <p className="small muted">{t("houseWord")} {house}, {t(`sign.${signIn(house)}`)}</p>
         <h3>{t(`house.${house}`)}</h3>
         {inHouse(house).length === 0 ? <p>{t("empty")}</p> : <ul>{inHouse(house).map((p) => <li key={p.planet}>{t(`planet.${p.planet}`)}{p.retrograde && p.planet !== "rahu" && p.planet !== "ketu" && ` (${t("retro")})`}</li>)}</ul>}
+      </div>
+      <div className="card">
+        <p className="small muted">{t("yogasTitle")}</p>
+        {(() => {
+          const yogas = yogasOf(chart);
+          return yogas.length === 0
+            ? <p className="small">{t("yogasNone")}</p>
+            : <ul>{yogas.map((y) => <li key={y}><b>{t(`yoga.${y}.name`)}</b> — {t(`yoga.${y}.text`)}</li>)}</ul>;
+        })()}
       </div>
       {dasha && (
         <div className="period">

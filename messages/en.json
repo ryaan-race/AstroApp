@@ -455,5 +455,41 @@
   "lockOffNote": "Lock AstroVeda with a 4-digit PIN.",
   "logout": "Log out",
   "share": "Share",
-  "copied": "Copied"
+  "copied": "Copied",
+  "yogasTitle": "Yogas in your chart",
+  "yogasNone": "No major classical yoga stands out here. Most charts don't have one, and that's perfectly fine.",
+  "yoga": {
+    "gajakesari": {
+      "name": "Gajakesari",
+      "text": "Wisdom, good standing and lasting respect."
+    },
+    "budhaditya": {
+      "name": "Budhaditya",
+      "text": "A sharp mind and skill with words."
+    },
+    "chandraMangala": {
+      "name": "Chandra-Mangala",
+      "text": "Drive, energy and a knack for earning."
+    },
+    "ruchaka": {
+      "name": "Ruchaka",
+      "text": "Courage, strength and leadership."
+    },
+    "bhadra": {
+      "name": "Bhadra",
+      "text": "Intelligence, learning and eloquence."
+    },
+    "hamsa": {
+      "name": "Hamsa",
+      "text": "Virtue, wisdom and respect."
+    },
+    "malavya": {
+      "name": "Malavya",
+      "text": "Comfort, charm and refinement."
+    },
+    "sasa": {
+      "name": "Sasa",
+      "text": "Authority, discipline and influence."
+    }
+  }
 }

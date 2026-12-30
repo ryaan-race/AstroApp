@@ -12,6 +12,15 @@ const ALIASES: Record<string, string> = {
   mangaluru: "mangalore", trichy: "tiruchirappalli", pondicherry: "puducherry", tuticorin: "thoothukudi", nasik: "nashik",
 };
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+const foldKey = (s: string) => fold(s).replace(/[^a-z]/g, ""); // letters only, for state matching
+
+// Indian state (and union-territory) names present in the data, so a person can
+// type their state — "Bihar", "Tamil Nadu" — and pick from its cities, instead
+// of only typing a city name.
+const STATES = [...new Set((rows as Row[]).filter((r) => r[2] === "IN").map((r) => r[1]))]
+  .filter(Boolean)
+  .map((name) => ({ name, key: foldKey(name) }))
+  .filter((s) => s.key.length >= 3);
 
 // Each entry carries the city's own name plus any Latin alternate spellings
 // (so "Dhule" finds GeoNames "Dhulia", "Bangalore" finds "Bengaluru"), and the
@@ -25,6 +34,24 @@ const index = (rows as Row[]).map((row) => {
 export function searchPlaces(raw: string): Place[] {
   const typed = fold(raw).slice(0, 60);
   if (typed.length < 2) return [];
+
+  // "Type your state, then pick a city": if the text names an Indian state,
+  // list that state's largest cities (the person can type a town to narrow).
+  const qKey = foldKey(typed);
+  if (qKey.length >= 3) {
+    const state = STATES.find((s) => s.key === qKey || (qKey.length >= 4 && s.key.startsWith(qKey)));
+    if (state) {
+      return index
+        .filter((e) => e.india && e.row[1] === state.name)
+        .sort((a, b) => b.pop - a.pop || a.row[0].length - b.row[0].length)
+        .slice(0, 12)
+        .map(({ row }): Place => {
+          const [name, region, country, lat, lon] = row;
+          return { name, region, country, lat, lon, zone: tzlookup(lat, lon) };
+        });
+    }
+  }
+
   const alias = ALIASES[typed];
   const queries = alias ? [alias, typed] : [typed];
   const match = (keys: string[]) => {

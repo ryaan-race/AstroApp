@@ -33,7 +33,7 @@
   "search": "Type a city in English letters",
   "searching": "Searching",
   "noPlace": "No match. Try a nearby larger city.",
-  "placeHint": "Pick your city from the list.",
+  "placeHint": "Type your city, or your state to browse.",
   "placeRequired": "Choose your place of birth from the list.",
   "dateRequired": "Enter your date of birth.",
   "timeRequired": "Enter your time of birth, or tick the box below.",

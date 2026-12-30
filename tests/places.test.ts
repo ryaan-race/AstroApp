@@ -24,6 +24,18 @@ describe("place search", () => {
     expect(searchPlaces("chamarajanagar")[0].region).toBe("Karnataka");
   });
 
+  it("lists a state's cities when the person types the state name", () => {
+    const bihar = searchPlaces("bihar");
+    expect(bihar.length).toBeGreaterThan(5);
+    expect(bihar.every((p) => p.region === "Bihar")).toBe(true);
+    expect(bihar.map((p) => p.name)).toContain("Patna");
+    // Multi-word and partial state names work too.
+    expect(searchPlaces("tamil nadu").map((p) => p.name)).toContain("Chennai");
+    expect(searchPlaces("tamil").every((p) => p.region === "Tamil Nadu")).toBe(true);
+    // A city name still searches by city, not state.
+    expect(searchPlaces("patna")[0]).toMatchObject({ name: "Patna", region: "Bihar" });
+  });
+
   it("shows clean names, with no combining diacritics or 'District' suffix", () => {
     // Nalanda/Rohtas/Vaishali used to display as Nālanda/Rohtās/Vaishāli.
     for (const q of ["nalanda", "rohtas", "vaishali"]) {
